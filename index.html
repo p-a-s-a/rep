@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEOPASS — Sanat Galerisi &amp; Blog</title>
+  <meta name="description" content="NEOPASS: Karanlık müze atmosferinde çağdaş sanat eserleri, fotoğraf, heykel, ışık enstalasyonları ve atölye yazıları." />
+
+  <!-- Open Graph / Sosyal Medya Önizleme -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NEOPASS — Sanat Galerisi &amp; Blog" />
+  <meta property="og:description" content="Işık, gölge ve malzeme üzerine çağdaş eserler, görsel arşiv ve atölye notları." />
+  <meta property="og:image" content="assets/nocturne-study.jpg" />
+  <meta name="theme-color" content="#09090B" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='6' fill='none' stroke='%23C8A776' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F2EDE4'%3EN%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Yüksek Kontrastlı Zarif Serif (Bodoni Moda & Cormorant Garamond) + Sade Sans (Manrope) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Müze duvarı dokusu (hafif film/sıva greni) -->
+  <div class="gallery-grain" aria-hidden="true"></div>
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#ust" class="brand" aria-label="NEOPASS Ana Sayfa">
+        <span class="brand-name">NEOPASS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="#galeri" class="nav-link" data-section="galeri">Galeri</a>
+        <a href="#yazilar" class="nav-link" data-section="yazilar">Yazılar</a>
+        <a href="#hakkimda" class="nav-link" data-section="hakkimda">Hakkımda</a>
+        <a href="#iletisim" class="nav-link" data-section="iletisim">İletişim</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Menüyü aç"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil Menü Çekmecesi -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobil menü">
+      <a href="#galeri" class="mobile-nav-link"><span>01</span>Galeri</a>
+      <a href="#yazilar" class="mobile-nav-link"><span>02</span>Yazılar</a>
+      <a href="#hakkimda" class="mobile-nav-link"><span>03</span>Hakkımda</a>
+      <a href="#iletisim" class="mobile-nav-link"><span>04</span>İletişim</a>
+    </nav>
+    <div class="mobile-drawer-meta" id="mobile-drawer-meta"></div>
+  </div>
+
+  <main id="ust">
+    <!-- Giriş / Sergi Holü -->
+    <section class="hero" aria-label="Giriş">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">KOLEKSİYON &amp; SANAT GÜNLÜĞÜ &mdash; 2026</p>
+          <h1 class="hero-title">
+            Karanlıkta <em>ışığı</em> arayan formlar ve atölye notları.
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            NEOPASS; ışık, gölge ve malzemenin sessiz diyaloğuna odaklanan kişisel bir sanat galerisi ve düşünce arşivi.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#galeri" class="btn btn-primary" id="hero-gallery-btn">Galeriyi Keşfet</a>
+            <a href="#yazilar" class="btn btn-ghost" id="hero-blog-btn">Yazıları Oku</a>
+          </div>
+        </div>
+
+        <figure class="hero-featured reveal" id="hero-featured">
+          <!-- JS ile öne çıkan eser kartı doldurulur -->
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sanat Galerisi -->
+    <section class="section gallery-section" id="galeri" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-index">01 &mdash; SERGİ SALONU</p>
+            <h2 class="section-title" id="gallery-heading">Seçilmiş Eserler</h2>
+          </div>
+          <p class="section-desc">
+            Bir eserin üzerine tıklayarak tam ekran müze görünümünde inceleyebilir, teknik künyesini ve hikâyesini okuyabilirsiniz.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="gallery-filters" role="tablist" aria-label="Eser kategorileri">
+          <!-- JS ile kategori filtreleri oluşturulur -->
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite">
+          <!-- JS ile eserler render edilir -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog / Yazılar -->
+    <section class="section blog-section" id="yazilar" aria-labelledby="blog-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-index">02 &mdash; YAYIN &amp; GÜNLÜK</p>
+            <h2 class="section-title" id="blog-heading">Yazılar ve Notlar</h2>
+          </div>
+          <p class="section-desc">
+            Üretim süreçleri, malzeme denemeleri, sergi gözlemleri ve karanlık estetik üzerine denemeler.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="blog-filters" role="tablist" aria-label="Yazı etiketleri">
+          <!-- JS ile etiket filtreleri oluşturulur -->
+        </div>
+
+        <div class="blog-grid" id="blog-grid" aria-live="polite">
+          <!-- JS ile blog yazıları render edilir -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hakkımda / Atölye -->
+    <section class="section about-section" id="hakkimda" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <figure class="about-media reveal">
+          <div class="museum-frame">
+            <img
+              src="assets/studio-atelier.jpg"
+              alt="NEOPASS sanat atölyesinde akşam ışığı, ham keten tuvaller ve çalışma masası"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="media-caption">
+            <span>Atölye Arşivi</span>
+            <span>Akşam Işığı &middot; Çalışma Masası</span>
+          </figcaption>
+        </figure>
+
+        <div class="about-content reveal" id="about-content">
+          <p class="section-index">03 &mdash; SANATÇI &amp; YAKLAŞIM</p>
+          <h2 class="section-title" id="about-heading">Hakkımda</h2>
+          <!-- Biyografi ve sergi kronolojisi JS ile doldurulur -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sade İletişim Bölümü -->
+    <section class="section contact-section" id="iletisim" aria-labelledby="contact-heading">
+      <div class="container contact-minimal reveal">
+        <p class="section-index">04 &mdash; İLETİŞİM</p>
+        <h2 class="section-title" id="contact-heading">İletişim &amp; Bağlantılar</h2>
+        <p class="contact-lead">
+          Sergi davetleri, edisyonlu baskı talepleri veya ortak projeler için doğrudan e-posta üzerinden ulaşabilirsiniz.
+        </p>
+
+        <div class="contact-email-wrap">
+          <a href="mailto:iletisim@neopass.art" class="email-link" id="contact-email-link">iletisim@neopass.art</a>
+          <button type="button" class="btn-copy" id="copy-email-btn">Kopyala</button>
+        </div>
+
+        <ul class="social-inline" id="social-list" aria-label="Sosyal medya bağlantıları">
+          <!-- JS ile doldurulur -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name footer-wordmark">NEOPASS</span>
+        <span class="footer-copy" id="footer-copy">&copy; 2026 NEOPASS. Tüm hakları saklıdır.</span>
+      </div>
+      <a href="#ust" class="back-to-top" id="back-to-top">Yukarı Dön &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Tam Ekran Müze Lightbox (Eser İnceleyici) -->
+  <div
+    class="modal-overlay lightbox-overlay"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    aria-hidden="true"
+  >
+    <div class="lightbox-shell">
+      <header class="lightbox-bar">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 06</span>
+        <div class="lightbox-controls">
+          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Önceki eser">&larr;</button>
+          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Sonraki eser">&rarr;</button>
+          <button type="button" class="icon-btn close-btn" id="lightbox-close" aria-label="Kapat">&times;</button>
+        </div>
+      </header>
+
+      <div class="lightbox-body">
+        <div class="lightbox-stage">
+          <img id="lightbox-image" src="" alt="" />
+        </div>
+        <aside class="lightbox-plaque">
+          <p class="plaque-code" id="lightbox-code"></p>
+          <h3 class="plaque-title" id="lightbox-title"></h3>
+          <dl class="plaque-meta">
+            <div>
+              <dt>Kategori</dt>
+              <dd id="lightbox-category"></dd>
+            </div>
+            <div>
+              <dt>Yıl</dt>
+              <dd id="lightbox-year"></dd>
+            </div>
+            <div>
+              <dt>Teknik</dt>
+              <dd id="lightbox-medium"></dd>
+            </div>
+            <div>
+              <dt>Boyut</dt>
+              <dd id="lightbox-dimensions"></dd>
+            </div>
+          </dl>
+          <p class="plaque-story" id="lightbox-story"></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Odaklanmış Blog Okuma Penceresi -->
+  <div
+    class="modal-overlay reader-overlay"
+    id="reader-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-title"
+    aria-hidden="true"
+  >
+    <div class="reader-progress-track" aria-hidden="true">
+      <div class="reader-progress-bar" id="reader-progress-bar"></div>
+    </div>
+    <div class="reader-shell" id="reader-scroll-container">
+      <header class="reader-topbar">
+        <span class="reader-brand">NEOPASS &mdash; YAZILAR</span>
+        <button type="button" class="icon-btn close-btn" id="reader-close" aria-label="Okuma penceresini kapat">&times;</button>
+      </header>
+
+      <article class="reader-article">
+        <header class="reader-header">
+          <div class="reader-meta" id="reader-meta"></div>
+          <h2 class="reader-title" id="reader-title"></h2>
+          <p class="reader-excerpt" id="reader-excerpt"></p>
+        </header>
+
+        <figure class="reader-cover" id="reader-cover-wrap">
+          <img id="reader-cover" src="" alt="" />
+        </figure>
+
+        <div class="reader-body" id="reader-body"></div>
+
+        <footer class="reader-footer" id="reader-footer"></footer>
+      </article>
+    </div>
+  </div>
+
+  <!-- Bildirim (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
